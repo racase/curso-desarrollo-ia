@@ -29,8 +29,8 @@
 - [x] 4.3 Aplicar formato español en euros y porcentajes, explicar margen real y pendiente de certificar y comprobar coherencia de los cuatro filtros entre visuales y páginas.
 - [x] 4.4 Guardar activos versionables preferentemente PBIP en powerbi/ y evidencia de validación y capturas en docs/validacion/control-economico-obra/, sin secretos. Identificar y registrar cualquier limitación concreta de edición visual sin dar tareas pendientes por completadas.
 
-## 5. Publicación y aceptación
+## 5. Cierre de la entrega Desktop
 
-- [ ] 5.1 Identificar el workspace real de demo, comprobar acceso y preparar la publicación sin sobrescribir activos ajenos al cambio.
-- [ ] 5.2 Publicar informe y modelo y comprobar en el servicio los totales al céntimo, filtros, ordenación, navegación y destacados; guardar enlace y capturas como evidencia.
-- [ ] 5.3 Revisar todos los escenarios de la especificación, documentar comandos y resultados y comprobar que la entrega no incorpora hitos, avance planificado, previsión final, cobros, RLS ni refresco programado.
+- [x] 5.1 Revisar los escenarios de la especificación ajustada a Desktop, documentar comandos y resultados y confirmar el cierre con la persona, manteniendo fuera publicación, hitos, avance planificado, previsión final, cobros, RLS y refresco programado.
+
+Las tareas originales 5.1 (workspace) y 5.2 (publicación) se retiraron del alcance por decisión expresa de la persona: «Solo en power bi desktop». No se realizaron ni se cuentan como completadas. La tarea original 5.3 de aceptación se adaptó al cierre local y se renumeró como 5.1. La persona confirmó que todo estaba cerrado antes del archivo.

@@ -1,3 +1,7 @@
+## Purpose
+
+Ofrecer a dirección un control económico de CONSTRUCTORA DEMO por obra y partida en Power BI Desktop, con cálculos trazables a NAVDEMO y reconciliados al corte del 31/10/2026 para detectar pérdidas, sobrecostes y producción pendiente de certificar.
+
 ## ADDED Requirements
 
 ### Requirement: Empresa, grano y cobertura
@@ -92,13 +96,13 @@ El informe SHALL incluir página resumen con indicadores y tabla por obra, pági
 - **WHEN** se ordena de mayor a menor la columna de pendiente de certificar
 - **THEN** las obras se ordenan por importe numérico en euros, conservando los negativos.
 
-### Requirement: Reconciliación y publicación verificable
-La entrega SHALL incluir activos de informe versionables y evidencia de reconciliación por obra, partida y mes frente a consultas SQL independientes de los datos persistidos, con diferencia cero a céntimos para las fórmulas definidas. SHALL contrastar el control interno del generador con las mismas definiciones y documentar cualquier diferencia investigada, sin aceptarla como tolerancia; el documento del formador SHALL compararse si está disponible y su ausencia SHALL constar. El modelo SHALL modificarse mediante el MCP de Power BI y la licencia SHALL aceptarla la persona. La entrega SHALL publicarse en el workspace de demo identificado y verificarse en el servicio antes de declarar completada la publicación.
+### Requirement: Reconciliación y entrega Desktop verificable
+La entrega SHALL incluir activos de informe versionables y evidencia de reconciliación por obra, partida y mes frente a consultas SQL independientes de los datos persistidos, con diferencia cero a céntimos para las fórmulas definidas. SHALL contrastar el control interno del generador con las mismas definiciones y documentar cualquier diferencia investigada, sin aceptarla como tolerancia; el documento del formador SHALL compararse si está disponible y su ausencia SHALL constar. El modelo SHALL modificarse mediante el MCP de Power BI y la licencia SHALL aceptarla la persona. La entrega SHALL incluir un proyecto PBIP que abra en Power BI Desktop, con sus datos cargados y las dos páginas verificadas visualmente. La publicación en el servicio SHALL quedar fuera de este alcance.
 
 #### Scenario: Reconciliación de producción
 - **WHEN** se compara la producción por obra del informe con SQL y el control del generador usando las bases medibles definidas
 - **THEN** la diferencia es cero a céntimos y cualquier descuadre se investiga antes de aceptar la entrega.
 
-#### Scenario: Publicación comprobada
-- **WHEN** se declara completada la entrega publicada
-- **THEN** se aporta ubicación del informe en el workspace de demo y evidencia de que los visuales, filtros y totales funcionan allí.
+#### Scenario: Entrega local comprobada
+- **WHEN** se declara completada la entrega en Desktop
+- **THEN** se aporta la ruta del proyecto PBIP, capturas de Resumen y Detalle de obra y evidencia de que los visuales, filtros y totales funcionan con datos cargados, sin exigir publicación en el servicio.

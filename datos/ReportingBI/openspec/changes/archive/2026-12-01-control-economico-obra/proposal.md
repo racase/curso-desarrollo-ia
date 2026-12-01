@@ -9,15 +9,15 @@ Dirección necesita detectar obras y partidas con pérdidas, sobrecostes y produ
 - Basar el mapeo de opciones en el generador de esta demo: coste presupuestado de todos los tipos de línea, venta de tipos 1/2, consumo de tipo de movimiento 0 y certificado de tipo 1 con signo invertido.
 - Adoptar margen real como certificado menos coste, conforme al control del generador; diferenciarlo de producción menos coste. Pendiente de certificar no representa cobros pendientes.
 - Preparar vistas de reporting y un modelo semántico que eviten multiplicar importes al cruzar hechos.
-- Incorporar resumen, detalle obra × partida, evolución mensual y filtros coherentes por delegación, tipo, jefe y estado; publicar en el área de trabajo de la demo.
+- Incorporar resumen, detalle obra × partida, evolución mensual y filtros coherentes por delegación, tipo, jefe y estado; entregar el proyecto PBIP abierto y validado en Power BI Desktop.
 - Reconciliar cada obra y partida contra SQL y contrastar el control del generador con las mismas reglas de redondeo.
-- Mantener fuera de alcance plazos, hitos, avance planificado, previsión a fin de obra, cobros, RLS y refresco programado.
+- Mantener fuera de alcance publicación en el servicio, plazos, hitos, avance planificado, previsión a fin de obra, cobros, RLS y refresco programado. La persona confirmó el alcance solo Desktop y el cierre de la entrega.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `control-economico-obra`: contrato de fuentes y cálculos económicos, informe Power BI, reconciliación y publicación.
+- `control-economico-obra`: contrato de fuentes y cálculos económicos, informe Power BI Desktop y reconciliación.
 
 ### Modified Capabilities
 
@@ -27,5 +27,5 @@ Ninguna: no existen especificaciones principales previas.
 
 - Futuras vistas en `sql/rpt/`, una por fichero, consultadas y aplicadas mediante `db/query.sh` como reporting; sin alterar dbo ni regenerar fixtures.
 - Nuevo modelo semántico administrado mediante el MCP de Power BI y activos de informe versionables en el repositorio.
-- Dependencia de Power BI Desktop/servicio y de acceso al área de trabajo de la demo. La aceptación de licencia corresponde a la persona.
-- La definición de control está en `tools/generate_seed.py`; `docs/formador/VALORES_ESPERADOS.md` no está presente en el checkout explorado. El contraste en memoria de producción coincide para las 10 obras; queda la reconciliación SQL/modelo en implementación, sin generar datos nuevos en esta fase.
+- Dependencia de Power BI Desktop. La aceptación de licencia corresponde a la persona. No se requiere workspace ni acceso al servicio para este cierre.
+- La definición de control está en `tools/generate_seed.py`; `docs/formador/VALORES_ESPERADOS.md` no está presente en el checkout explorado. La reconciliación SQL/DAX y las capturas de las dos páginas quedan en `docs/validacion/control-economico-obra/`: 2.200 filas de partida/mes y 28.600 comparaciones, con diferencia monetaria cero.

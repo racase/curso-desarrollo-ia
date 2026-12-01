@@ -1,14 +1,14 @@
 ## Context
 
-El issue 01 pide control económico por obra y partida. La exploración SQL encontró dos empresas, 10 obras en la principal, 120 filas de tareas, 789 líneas de planificación, 2.777 movimientos y 514 mediciones. No hay activos de informe ni vistas de reporting implementadas. Las tablas de dbo se mantienen intactas.
+El issue 01 pide control económico por obra y partida. La exploración SQL encontró dos empresas, 10 obras en la principal, 120 filas de tareas, 789 líneas de planificación, 2.777 movimientos y 514 mediciones. Al iniciar el cambio no había activos de informe ni vistas de reporting implementadas. Las tablas de dbo se mantienen intactas. La persona acotó después la entrega a Desktop y confirmó su cierre antes del archivo.
 
 La lectura de `tools/generate_seed.py` resuelve las opciones de esta demo: indirectos como `Line Type=0` (Budget), líneas con coste y venta como `2`, consumo `Entry Type=0`, venta/certificación `1`. `expected_md` incluye venta de tipos 1/2 y coste de todos los tipos. Los estados son 0 Planificación, 2 Abierta y 3 Terminada. Las tareas 0 reciben hechos; 3/4 son estructura de inicio y total en el generador. No se generaliza este catálogo a otras instalaciones NAV.
 
 ## Goals / Non-Goals
 
-**Goals:** contrato económico reproducible, conservación de obras sin actividad, trazabilidad obra × partida, filtros coherentes, evolución mensual y entrega publicada al corte 2026-10-31.
+**Goals:** contrato económico reproducible, conservación de obras sin actividad, trazabilidad obra × partida, filtros coherentes, evolución mensual y entrega PBIP validada en Desktop al corte 2026-10-31.
 
-**Non-Goals:** cobros, plazos, hitos, avance planificado, previsión final, RLS, refresco programado, modificación de fixtures o aceptación automática de licencias.
+**Non-Goals:** publicación en el servicio, cobros, plazos, hitos, avance planificado, previsión final, RLS, refresco programado, modificación de fixtures o aceptación automática de licencias.
 
 ## Decisions
 
@@ -55,7 +55,9 @@ Crear calendario hasta el corte con mes ordenable. Para cierre mensual, buscar l
 
 Resumen con totales y tabla por obra, detalle por obra × partida y evolución mensual en una de esas dos páginas. Mostrar corte, definiciones breves, euros y formato español. Resaltar margen real negativo y desviación positiva; ordenar pendiente numéricamente. Filtros de delegación, tipo, jefe y estado deben propagarse a todos los hechos.
 
-Guardar activos versionables preferentemente en `powerbi/` mediante PBIP. Administrar tablas, relaciones y medidas del modelo mediante MCP de Power BI. El MCP de modelado no diseña visuales: usar herramientas compatibles disponibles y, si falta capacidad, dejar un traspaso preciso para configurar visuales/publicación, sin declarar entrega completada. Identificar el workspace real antes de publicar y verificar allí el informe. No guardar secretos en ningún activo.
+Guardar activos versionables en `powerbi/` mediante PBIP. Administrar tablas, relaciones y medidas del modelo mediante MCP de Power BI. El MCP de modelado no diseña visuales: las páginas se prepararon en PBIR y se comprobaron con la CLI oficial de autoría de informes y capturas reales de Desktop. El proyecto abre con datos cargados; las evidencias están en `docs/validacion/control-economico-obra/`. No guardar secretos en ningún activo. La publicación y el workspace quedan fuera del cierre acordado.
+
+Para mantener el cálculo decimal tras reabrir el PBIP, los importes usan Currency.Type en Power Query y decimal en el modelo. El avance ausente devuelve cero; tres medidas de presentación muestran «—» para porcentajes numéricos BLANK sin alterar las medidas numéricas. El modelo final tiene seis tablas, cinco relaciones y 32 medidas.
 
 ### Reconciliación
 
@@ -70,15 +72,16 @@ Controles SQL independientes, ejecutados mediante db/query.sh como reporting, al
 - [Estado/presupuesto actuales en meses históricos] → Informar que la evolución usa presupuesto actual y filtros de estado actuales.
 - [Redondeo inconsistente entre SQL y DAX] → Misma regla decimal por partida y reconciliación exacta con SQL y control del generador.
 - [Códigos nuevos o referencias huérfanas] → Validación previa; no adivinar etiquetas ni omitir importes silenciosamente.
-- [Capacidad de edición visual, licencia o acceso al servicio insuficientes] → Identificar el bloqueo concreto en implementación y mantener pendiente la entrega hasta validación publicada.
+- [Diferencias entre la sesión abierta y el PBIP guardado] → Reabrir el proyecto, cargar datos, repetir el cuadre y capturar las dos páginas. La validación final de 2.200 filas de partida/mes y 28.600 comparaciones pasó con diferencia monetaria cero.
+- [Esquemas PBIR actualizados por Desktop aún no descargables] → Registrar los dos avisos del validador y mantener la versión nativa guardada por Desktop; comprobar la apertura y el renderizado reales sin rebajar los esquemas.
 
 ## Migration Plan
 
 1. Verificar conexión, opciones y controles; aplicar vistas rpt con reporting mediante db/query.sh, sin tocar dbo.
 2. Construir modelo mediante MCP y reconciliar antes de diseñar el informe.
-3. Crear visuales, comprobar filtros y guardar activos; publicar en el workspace identificado y verificar.
+3. Crear visuales, comprobar filtros y guardar activos; abrir el PBIP en Desktop, recargar datos, repetir la reconciliación y revisar capturas de ambas páginas.
 4. Si hay fallo, conservar el informe anterior si existe y restaurar la versión previa de los activos/vistas afectadas; no reiniciar ni borrar el volumen de NAVDEMO.
 
 ## Open Questions
 
-No quedan decisiones de cálculo delegadas a la persona para redactar esta propuesta: se fijan las anteriores a partir del generador y del criterio autorizado. Quedan datos operativos para ejecución: sesión de Power BI disponible, aceptación de licencia por la persona si se solicita, workspace concreto y acceso para publicar; también disponibilidad del documento de control del formador.
+No quedan decisiones pendientes para el cierre Desktop confirmado por la persona. La ausencia del documento de control del formador consta en la evidencia; se contrastó el generador en memoria. Una publicación futura en el servicio queda fuera de este cambio y requerirá definir workspace, acceso y validación publicados.

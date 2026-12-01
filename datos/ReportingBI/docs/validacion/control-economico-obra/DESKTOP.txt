@@ -5,7 +5,7 @@ Páginas: Resumen y Detalle de obra.
 Modelo: 6 tablas, 5 relaciones, 32 medidas (29 de cálculo/control y 3 de presentación de porcentajes sin base como «—»).
 Visuales: 28. Filtros sincronizados por delegación, tipo, jefe, estado y obra.
 
-El usuario limitó la entrega a Desktop; no se ha publicado ni solicitado acceso a un workspace. Las tareas 5.1–5.3 permanecen pendientes para una futura entrega completa en el servicio.
+El usuario limitó la entrega a Desktop y confirmó su cierre antes del archivo; no se ha publicado ni solicitado acceso a un workspace. Los artefactos de OpenSpec se ajustaron al alcance local: las tareas originales de workspace y publicación se retiraron, sin marcarlas como realizadas, y la aceptación se completó para Desktop. Una publicación futura requerirá otro cambio.
 
 Modelado realizado exclusivamente mediante el MCP oficial de Microsoft. La conexión a Desktop se ejecutó como proceso Windows desde WSL, porque el cliente .NET en Linux no admite conexión local a Desktop. La licencia fue aceptada por la persona antes del acceso.
 
