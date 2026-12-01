@@ -12,7 +12,8 @@ Los dos issues de partida están en [`docs/issues/`](docs/issues/).
 
 ## Requisitos
 
-- **Windows** con **Power BI Desktop**: el informe y el MCP de Power BI solo funcionan en Windows.
+- **Windows** con **Power BI Desktop** para editar el informe en Desktop. El MCP también
+  dispone de binarios Linux para trabajar con modelos en Fabric o archivos PBIP/TMDL.
 - **Docker Desktop o Podman** con compose. SQL Server necesita **al menos 2 GB de memoria
   libres** para el contenedor: con Podman, amplía la máquina con
   `podman machine stop`, `podman machine set --memory 4096` y `podman machine start`.
@@ -99,6 +100,24 @@ Abre el agente desde esta carpeta.
 El MCP es el oficial de Microsoft, [`@microsoft/powerbi-modeling-mcp`](https://github.com/microsoft/powerbi-modeling-mcp):
 trabaja con el modelo semántico (tablas, relaciones, medidas y consultas DAX), no con los
 visuales del informe. La primera vez pide aceptar su licencia.
+
+La configuración de Codex incluida ejecuta el MCP directamente con `npx` en **Debian/Linux**;
+necesita Node.js 22 o superior en ese mismo sistema. Para Windows, copia
+`.codex/config.windows.toml` sobre `.codex/config.toml`.
+
+Desde Debian, comprueba los requisitos y abre Codex desde esta carpeta:
+
+```bash
+node --version
+npx --version
+codex mcp list
+codex
+```
+
+Un Debian independiente no tiene acceso al modelo abierto en Power BI Desktop de otro
+equipo. Conecta el MCP a un modelo en Fabric o a una carpeta PBIP/TMDL disponible en Debian.
+Consulta la [instalación oficial del MCP](https://github.com/microsoft/powerbi-modeling-mcp#-installation)
+y los [binarios publicados para Linux](https://github.com/microsoft/powerbi-modeling-mcp/releases/latest).
 
 ## Estructura
 

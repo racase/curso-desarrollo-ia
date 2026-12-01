@@ -1,18 +1,18 @@
-# Configuración de Codex para ReportingBI (datos/ReportingBI/) cuando Codex corre en WSL.
-# Para usarla, renómbrala a config.toml. Única diferencia con la de Windows: el MCP se
-# arranca con cmd.exe (en WSL no existe «cmd»), que lo ejecuta como programa de Windows
-# para que llegue a Power BI Desktop. Necesita Node.js instalado en Windows.
+# Configuración de Codex para ReportingBI (datos/ReportingBI/) en Debian/Linux.
+# Necesita Node.js 22 o superior y npx en el PATH del proceso de Codex.
+# Para ejecutar los MCP en Windows, usa config.windows.toml como config.toml.
 #
 # Codex solo carga este fichero si el proyecto está marcado como de confianza.
 # Tiene prioridad sobre ~/.codex/config.toml. Las claves de proveedor, perfiles
 # y notificaciones se ignoran aquí: van en la configuración de usuario.
 
-# MCP oficial de Microsoft para modelos de Power BI (solo Windows).
-# Se conecta al modelo abierto en Power BI Desktop, a una carpeta PBIP o a un área de
-# trabajo de Fabric. La primera vez pide aceptar su licencia (EULA): acéptala tú.
+# MCP oficial de Microsoft para modelos de Power BI, ejecutado con npx de Linux.
+# En Debian independiente trabaja con carpetas PBIP/TMDL o modelos en Fabric.
+# Power BI Desktop requiere Windows. La primera vez pide aceptar su licencia (EULA):
+# acéptala tú.
 [mcp_servers.powerbi-modeling]
-command = "cmd.exe"
-args = ["/c", "npx", "-y", "@microsoft/powerbi-modeling-mcp@latest", "--start"]
+command = "npx"
+args = ["-y", "@microsoft/powerbi-modeling-mcp@latest", "--start"]
 startup_timeout_sec = 120
 
 # MCP remoto de Power BI para consultar modelos ya publicados (preview). Necesita que el
@@ -24,7 +24,7 @@ startup_timeout_sec = 120
 # MCP de base de datos (MCP Toolbox for Databases) para consultar NAVDEMO en lenguaje natural.
 # Usa el usuario lectura (db/mcp/lectura.sql), que solo lee: la protección está en la
 # base, porque el MCP incluye execute_sql. La contraseña no va aquí: Codex la toma de la
-# variable de entorno MSSQL_PASSWORD. No necesita Windows: en WSL se ejecuta con npx de Linux.
+# variable de entorno MSSQL_PASSWORD. Se ejecuta con npx de Linux.
 # Apagado por defecto para no cargarlo en los issues. Para la demo:
 #   codex -c mcp_servers.navdemo-db.enabled=true
 [mcp_servers.navdemo-db]
