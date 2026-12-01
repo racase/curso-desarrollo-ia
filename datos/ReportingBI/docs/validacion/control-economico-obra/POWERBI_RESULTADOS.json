@@ -1,0 +1,22 @@
+{
+  "fecha": "2026-12-01",
+  "corte": "2026-10-31",
+  "motor": "Power BI Desktop Windows, MCP oficial Microsoft",
+  "partidas": 100,
+  "meses": 22,
+  "filas_validadas": 2200,
+  "comparaciones": 28600,
+  "diferencias_importes": "0.00",
+  "filtros_obras": 10,
+  "controles": {
+    "[Produccion]": 27217494.6,
+    "[SumaProduccionMes]": 27217494.6,
+    "[Coste]": 25054416.01,
+    "[SumaCosteMes]": 25054416.01,
+    "[Certificado]": 25365250.43,
+    "[SumaCertificadoMes]": 25365250.43,
+    "[MedicionesInvalidas]": 0,
+    "[AbonoNeto]": 800
+  },
+  "resultado": "OK"
+}

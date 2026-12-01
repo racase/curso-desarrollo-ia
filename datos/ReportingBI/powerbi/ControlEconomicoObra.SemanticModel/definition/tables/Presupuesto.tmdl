@@ -1,0 +1,71 @@
+table Presupuesto
+	isHidden
+	lineageTag: 3c896c98-f7d7-4869-b089-6f163fa75b86
+
+	column PartidaId
+		dataType: string
+		isHidden
+		lineageTag: 84cf620b-4987-441e-bd2e-5735dd8fd821
+		summarizeBy: none
+		sourceColumn: PartidaId
+
+	column ObraId
+		dataType: string
+		isHidden
+		lineageTag: 34d7d2e3-95d3-4c7e-b0f5-ca4e2db0a05c
+		summarizeBy: none
+		sourceColumn: ObraId
+
+	column PartidaCodigo
+		dataType: string
+		isHidden
+		lineageTag: 490e4923-bbd9-4eb4-aac9-6cddce6838e0
+		summarizeBy: none
+		sourceColumn: PartidaCodigo
+
+	column NumeroLineas
+		dataType: int64
+		isHidden
+		lineageTag: 51ba8dd9-ea4c-4000-ac8a-c43a28e1cb96
+		summarizeBy: none
+		sourceColumn: NumeroLineas
+
+	column LineasSinFecha
+		dataType: int64
+		isHidden
+		lineageTag: a7ae2065-0445-4f32-a8bf-192f2b582345
+		summarizeBy: none
+		sourceColumn: LineasSinFecha
+
+	column PresupuestoCoste
+		dataType: decimal
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		lineageTag: de98d3b7-1f43-40ac-87a6-d5b126405a57
+		summarizeBy: sum
+		sourceColumn: PresupuestoCoste
+
+	column PresupuestoVenta
+		dataType: decimal
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		lineageTag: d69337a7-9ae4-4823-9548-95e99ab75a67
+		summarizeBy: sum
+		sourceColumn: PresupuestoVenta
+
+	column BaseCosteMedible
+		dataType: decimal
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		lineageTag: 40cdf9c1-7230-43cd-a1cb-0a0ad17d8a45
+		summarizeBy: sum
+		sourceColumn: BaseCosteMedible
+
+	column BaseVentaMedible
+		dataType: decimal
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		lineageTag: 17c948a0-05a9-404e-a072-cef3faeec44e
+		summarizeBy: sum
+		sourceColumn: BaseVentaMedible
+
+	partition Presupuesto = m
+		mode: import
+		source = let Origen = Sql.Database("127.0.0.1,14330", "NAVDEMO"), Datos = Origen{[Schema="rpt",Item="presupuesto_partida"]}[Data], Importes = Table.TransformColumnTypes(Datos, {{"PresupuestoCoste", Currency.Type}, {"PresupuestoVenta", Currency.Type}, {"BaseCosteMedible", Currency.Type}, {"BaseVentaMedible", Currency.Type}}, "es-ES") in Importes
+

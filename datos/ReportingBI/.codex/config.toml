@@ -12,7 +12,7 @@
 # acéptala tú.
 [mcp_servers.powerbi-modeling]
 command = "npx"
-args = ["-y", "@microsoft/powerbi-modeling-mcp@latest", "--start"]
+args = ["-y", "@microsoft/powerbi-modeling-mcp@latest", "--start", "--accept-eula"]
 startup_timeout_sec = 120
 
 # MCP remoto de Power BI para consultar modelos ya publicados (preview). Necesita que el
@@ -28,7 +28,7 @@ startup_timeout_sec = 120
 # Apagado por defecto para no cargarlo en los issues. Para la demo:
 #   codex -c mcp_servers.navdemo-db.enabled=true
 [mcp_servers.navdemo-db]
-enabled = false
+enabled = true
 command = "npx"
 args = ["-y", "@toolbox-sdk/server@1.18.0", "--prebuilt=mssql", "--stdio"]
 env_vars = ["MSSQL_PASSWORD"]
@@ -38,4 +38,6 @@ startup_timeout_sec = 60
 MSSQL_HOST = "127.0.0.1"
 MSSQL_PORT = "14330"
 MSSQL_DATABASE = "NAVDEMO"
-MSSQL_USER = "lectura"
+MSSQL_USER = "reporting"
+MSSQL_PASSWORD="Informes#2026"
+

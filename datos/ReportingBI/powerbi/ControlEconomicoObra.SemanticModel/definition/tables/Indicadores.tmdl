@@ -1,0 +1,227 @@
+/// Importes en euros; margen real = certificado − coste; pendiente no representa cobros.
+table Indicadores
+	lineageTag: 9c3059c4-e852-4265-b707-36524a895843
+
+	/// Fecha de corte
+	measure 'Fecha de corte' = DATE(2026,10,31)
+		formatString: dd/MM/yyyy
+		displayFolder: Control
+		lineageTag: d2f46628-3df7-4b88-a97a-22d154859388
+
+	/// Cierre efectivo
+	measure 'Cierre efectivo' = MIN(COALESCE(MAX(Calendario[Fecha]), DATE(2024,12,31)), [Fecha de corte])
+		formatString: dd/MM/yyyy
+		isHidden
+		displayFolder: Auxiliares
+		lineageTag: 7169cf43-1e34-47ae-9ac0-7446fde5e412
+
+	/// Presupuesto de coste
+	measure 'Presupuesto de coste' = COALESCE(SUM(Presupuesto[PresupuestoCoste]),0)
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: Presupuesto
+		lineageTag: a57f5734-e213-489f-9f50-5f3b67516865
+
+	/// Presupuesto de venta
+	measure 'Presupuesto de venta' = COALESCE(SUM(Presupuesto[PresupuestoVenta]),0)
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: Presupuesto
+		lineageTag: 955a9101-32df-4428-bc83-1f876d619cc9
+
+	/// Base de coste medible
+	measure 'Base de coste medible' = COALESCE(SUM(Presupuesto[BaseCosteMedible]),0)
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		isHidden
+		displayFolder: Auxiliares
+		lineageTag: b4e0dd6b-b618-4a4d-8884-b50089844cdc
+
+	/// Base de venta medible
+	measure 'Base de venta medible' = COALESCE(SUM(Presupuesto[BaseVentaMedible]),0)
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		isHidden
+		displayFolder: Auxiliares
+		lineageTag: 8dfd4e16-324c-4c52-ab7d-3c197a62cb58
+
+	/// Coste real
+	measure 'Coste real' = VAR Cierre = [Cierre efectivo] RETURN COALESCE(CALCULATE(SUM(Movimientos[CosteReal]), REMOVEFILTERS(Calendario), Movimientos[FechaRegistro] <= Cierre),0)
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: Económico
+		lineageTag: 21184290-7ab8-4d49-92af-f2d68dbd6678
+
+	/// Certificado
+	measure Certificado = VAR Cierre = [Cierre efectivo] RETURN COALESCE(CALCULATE(SUM(Movimientos[Certificado]), REMOVEFILTERS(Calendario), Movimientos[FechaRegistro] <= Cierre),0)
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: Económico
+		lineageTag: fd32ec50-926b-4ca8-89bb-b40ea4fbe3eb
+
+	/// Avance medido
+	measure 'Avance medido' =
+			VAR Cierre = [Cierre efectivo]
+			VAR Ultima = TOPN(1, CALCULATETABLE(Mediciones, REMOVEFILTERS(Calendario), Mediciones[FechaMedicion] <= Cierre), Mediciones[FechaMedicion], DESC, Mediciones[MedicionId], DESC)
+			RETURN COALESCE(DIVIDE(MAXX(Ultima, Mediciones[AvancePorcentaje]),100),0)
+		formatString: 0.00 %
+		isHidden
+		displayFolder: Auxiliares
+		lineageTag: cbbd9bf9-f076-45bd-b71c-8c013c420f7f
+
+	/// Tiene medición
+	measure 'Tiene medición' = VAR Cierre = [Cierre efectivo] RETURN COALESCE(CALCULATE(COUNTROWS(Mediciones), REMOVEFILTERS(Calendario), Mediciones[FechaMedicion] <= Cierre),0)
+		formatString: 0
+		isHidden
+		displayFolder: Auxiliares
+		lineageTag: c2fa083f-cc0f-4f46-b1f0-5da96ccf2f47
+
+	/// Producción
+	measure Producción = SUMX(VALUES(Partida[PartidaId]), ROUND([Base de venta medible] * [Avance medido],2))
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: Económico
+		lineageTag: f8bf05ce-c085-48b9-83ff-78e7303288c2
+
+	/// Producción menos certificado; no representa cobros pendientes.
+	measure 'Pendiente de certificar' = [Producción] - [Certificado]
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: Económico
+		lineageTag: eb34ea95-2bc6-45a7-808e-c0f669ac3e7f
+
+	/// Margen previsto
+	measure 'Margen previsto' = [Presupuesto de venta] - [Presupuesto de coste]
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: Márgenes
+		lineageTag: 3069bb38-2ec5-4823-811f-53ad101806f4
+
+	/// Margen previsto %
+	measure 'Margen previsto %' = DIVIDE([Margen previsto],[Presupuesto de venta])
+		formatString: 0.00 %;-0.00 %;0.00 %
+		displayFolder: Márgenes
+		lineageTag: accfc051-380b-4b03-b1cf-a24d3a02242c
+
+	/// Certificado menos coste real; sensible al ritmo de facturación.
+	measure 'Margen real' = [Certificado] - [Coste real]
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: Márgenes
+		lineageTag: ff04f573-e07b-4467-ba54-8fc5fbf595c7
+
+	/// Margen real %
+	measure 'Margen real %' = DIVIDE([Margen real],[Certificado])
+		formatString: 0.00 %;-0.00 %;0.00 %
+		displayFolder: Márgenes
+		lineageTag: e9dceb10-75c9-4a59-9cce-28fe111ec0da
+
+	/// Avance ponderado de obra
+	measure 'Avance ponderado de obra' =
+			VAR Obra = SELECTEDVALUE(Partida[ObraId])
+			RETURN CALCULATE(
+			    DIVIDE(
+			        SUMX(VALUES(Partida[PartidaId]), VAR Base = [Base de venta medible] RETURN IF(Base>0,Base*[Avance medido],0)),
+			        SUMX(VALUES(Partida[PartidaId]), VAR Base = [Base de venta medible] RETURN IF(Base>0,Base,0)),0),
+			    REMOVEFILTERS(Partida), TREATAS({Obra},Partida[ObraId]))
+		formatString: 0.00 %
+		isHidden
+		displayFolder: Auxiliares
+		lineageTag: 96ef32f6-accc-431d-91f9-b083e6ab8b55
+
+	/// Avance para coste
+	measure 'Avance para coste' = IF([Tiene medición]>0,[Avance medido],IF([Base de venta medible]=0,[Avance ponderado de obra],0))
+		formatString: 0.00 %
+		isHidden
+		displayFolder: Auxiliares
+		lineageTag: 67274006-86ce-4bdc-bd1d-d9aab123db8f
+
+	/// Coste medible por avance; indirectos sin medición usan avance ponderado de la obra.
+	measure 'Coste esperado' = SUMX(VALUES(Partida[PartidaId]),ROUND([Base de coste medible] * [Avance para coste],2))
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: Desviación
+		lineageTag: 75ef2e93-a816-49e5-981a-77c8f737285a
+
+	/// Desviación de coste
+	measure 'Desviación de coste' = [Coste real] - [Coste esperado]
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: Desviación
+		lineageTag: 4cb09cef-f8b2-4760-a995-c58a48e55e4c
+
+	/// Desviación de coste %
+	measure 'Desviación de coste %' = DIVIDE([Desviación de coste],[Coste esperado])
+		formatString: 0.00 %;-0.00 %;0.00 %
+		displayFolder: Desviación
+		lineageTag: 9507754b-da2f-4811-be02-b94e6dd304a7
+
+	/// Sobrecoste
+	measure Sobrecoste = IF([Desviación de coste]>0,1,0)
+		formatString: 0
+		isHidden
+		displayFolder: Formato
+		lineageTag: 11097e87-9fb1-484b-b1eb-41d968a89e09
+
+	/// Color desviación
+	measure 'Color desviación' = IF([Desviación de coste]>0,"#B42318","#344054")
+		isHidden
+		displayFolder: Formato
+		lineageTag: 40abe042-2a87-472a-8e3c-81814cc4c7dd
+
+	/// Color margen
+	measure 'Color margen' = IF([Margen real]<0,"#B42318","#067647")
+		isHidden
+		displayFolder: Formato
+		lineageTag: a7dcce87-2b7c-48ae-a06d-477f098a856f
+
+	/// Coste del mes
+	measure 'Coste del mes' = COALESCE(SUM(Movimientos[CosteReal]),0)
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: Evolución mensual
+		lineageTag: 60db13d0-7965-443e-ac58-37ec91aa93b0
+
+	/// Certificado del mes
+	measure 'Certificado del mes' = COALESCE(SUM(Movimientos[Certificado]),0)
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: Evolución mensual
+		lineageTag: a8d3f6b2-bf64-4206-9021-9e7710154874
+
+	/// Producción del mes
+	measure 'Producción del mes' =
+			SUMX(VALUES(Calendario[MesOrden]),
+			    VAR Cierre = CALCULATE(MAX(Calendario[Fecha]))
+			    VAR Anterior = EOMONTH(Cierre,-1)
+			    VAR Actual = CALCULATE([Producción],REMOVEFILTERS(Calendario),Calendario[Fecha]=Cierre)
+			    VAR Previo = CALCULATE([Producción],REMOVEFILTERS(Calendario),Calendario[Fecha]=Anterior)
+			    RETURN Actual-Previo)
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: Evolución mensual
+		lineageTag: 47b58a72-d23c-457c-ba25-8d78d4039953
+
+	/// Obras
+	measure Obras = DISTINCTCOUNT(Partida[ObraId])
+		formatString: 0
+		displayFolder: Control
+		lineageTag: d7440fd9-33e7-4757-b827-5127ceb9cdb5
+
+	/// Mediciones inválidas
+	measure 'Mediciones inválidas' = COALESCE(CALCULATE(COUNTROWS(Mediciones),Mediciones[AvanceValido]=FALSE(),REMOVEFILTERS(Calendario)),0)
+		formatString: 0
+		displayFolder: Control
+		lineageTag: 77e97f35-31d7-4a46-995e-0af921e9783e
+
+	measure 'Margen real % visible' = IF(ISBLANK([Margen real %]),"—",FORMAT([Margen real %],"0.00 %","es-ES"))
+		isHidden
+		displayFolder: Formato
+		lineageTag: 72fa3090-c97f-4930-8926-1034338fab43
+
+	measure 'Desviación de coste % visible' = IF(ISBLANK([Desviación de coste %]),"—",FORMAT([Desviación de coste %],"0.00 %","es-ES"))
+		isHidden
+		displayFolder: Formato
+		lineageTag: b4f00c95-313c-49bf-bae3-a78a8a6f1274
+
+	measure 'Margen previsto % visible' = IF(ISBLANK([Margen previsto %]),"—",FORMAT([Margen previsto %],"0.00 %","es-ES"))
+		isHidden
+		displayFolder: Formato
+		lineageTag: ba13d5fe-dd83-4c70-b240-93fabcb1566c
+
+	column Auxiliar
+		dataType: int64
+		isHidden
+		lineageTag: d6948b6c-47bc-429f-ab6b-aceeb76c4858
+		summarizeBy: none
+		sourceColumn: Auxiliar
+
+	partition Indicadores = m
+		mode: import
+		source = #table(type table [Auxiliar = Int64.Type], {{1}})
+

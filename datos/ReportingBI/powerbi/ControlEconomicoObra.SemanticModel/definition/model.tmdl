@@ -1,0 +1,24 @@
+/// Control económico de obra. CONSTRUCTORA DEMO. Corte 31/10/2026.
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-ES
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table Partida
+ref table Presupuesto
+ref table Movimientos
+ref table Mediciones
+ref table Calendario
+ref table Indicadores
+
+ref cultureInfo es-ES
+

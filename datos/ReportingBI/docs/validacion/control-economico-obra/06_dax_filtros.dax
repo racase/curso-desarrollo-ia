@@ -1,0 +1,1 @@
+EVALUATE SUMMARIZECOLUMNS(Partida[ObraId],Partida[DelegacionCodigo],Partida[TipoObraCodigo],Partida[JefeObraId],Partida[EstadoCodigo],"BC",[Presupuesto de coste],"CR",[Coste real],"P",[Producción],"C",[Certificado],"CE",[Coste esperado]) ORDER BY Partida[ObraId]

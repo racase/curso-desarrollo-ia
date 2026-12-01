@@ -1,0 +1,92 @@
+table Movimientos
+	isHidden
+	lineageTag: db9fd84e-c800-4a81-af54-ecf71b570b50
+
+	column PartidaId
+		dataType: string
+		isHidden
+		lineageTag: bf85ad76-2983-48f6-b13c-020bb06d6aab
+		summarizeBy: none
+		sourceColumn: PartidaId
+
+	column ObraId
+		dataType: string
+		isHidden
+		lineageTag: cf226fdf-e993-44fd-b554-88eec8a239e9
+		summarizeBy: none
+		sourceColumn: ObraId
+
+	column PartidaCodigo
+		dataType: string
+		isHidden
+		lineageTag: 235b20c6-61af-4ef3-9b28-e15509703097
+		summarizeBy: none
+		sourceColumn: PartidaCodigo
+
+	column DocumentoId
+		dataType: string
+		isHidden
+		lineageTag: 26263c6a-3431-4e73-a6ad-38de49918541
+		summarizeBy: none
+		sourceColumn: DocumentoId
+
+	column Descripcion
+		dataType: string
+		isHidden
+		lineageTag: 32fe61dc-0b68-4bf8-80ba-7a8f52cef7ea
+		summarizeBy: none
+		sourceColumn: Descripcion
+
+	column RecursoCodigo
+		dataType: string
+		isHidden
+		lineageTag: d1383707-3c07-4e69-bdbb-d7c66fb1caab
+		summarizeBy: none
+		sourceColumn: RecursoCodigo
+
+	column MovimientoId
+		dataType: int64
+		isHidden
+		lineageTag: 663cbed9-bae7-4eac-81eb-e1a5f9a50459
+		summarizeBy: none
+		sourceColumn: MovimientoId
+
+	column TipoMovimientoCodigo
+		dataType: int64
+		isHidden
+		lineageTag: c41e3220-f772-4397-8ce0-b3329d0f813e
+		summarizeBy: none
+		sourceColumn: TipoMovimientoCodigo
+
+	column TipoRecursoCodigo
+		dataType: int64
+		isHidden
+		lineageTag: a31dfda8-16bb-4983-8d52-88b10b885ea0
+		summarizeBy: none
+		sourceColumn: TipoRecursoCodigo
+
+	column FechaRegistro
+		dataType: dateTime
+		isHidden
+		lineageTag: bcc11fa8-b275-418d-a099-847f06788178
+		summarizeBy: none
+		sourceColumn: FechaRegistro
+
+	column CosteReal
+		dataType: decimal
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		lineageTag: c91758e6-7e5e-419a-b367-729f1dd7aa68
+		summarizeBy: sum
+		sourceColumn: CosteReal
+
+	column Certificado
+		dataType: decimal
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		lineageTag: c50584e1-c10f-4870-921d-8795b2581473
+		summarizeBy: sum
+		sourceColumn: Certificado
+
+	partition Movimientos = m
+		mode: import
+		source = let Origen = Sql.Database("127.0.0.1,14330", "NAVDEMO"), Datos = Origen{[Schema="rpt",Item="movimientos_obra"]}[Data] in Datos
+

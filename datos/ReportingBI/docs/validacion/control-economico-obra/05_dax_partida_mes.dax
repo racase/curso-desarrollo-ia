@@ -1,0 +1,7 @@
+EVALUATE
+SUMMARIZECOLUMNS(Partida[ObraId], Partida[PartidaCodigo], Calendario[MesOrden],
+ "BC",[Presupuesto de coste], "BV",[Presupuesto de venta], "CR",[Coste real], "C",[Certificado],
+ "P",[Producción], "CE",[Coste esperado], "MR",[Margen real], "D",[Desviación de coste],
+ "MRP",[Margen real %], "DP",[Desviación de coste %],
+ "CRMes",[Coste del mes], "CMes",[Certificado del mes], "PMes",[Producción del mes])
+ORDER BY Partida[ObraId], Partida[PartidaCodigo], Calendario[MesOrden]

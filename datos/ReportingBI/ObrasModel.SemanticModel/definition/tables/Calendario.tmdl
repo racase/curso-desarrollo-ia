@@ -1,0 +1,50 @@
+table Calendario
+	lineageTag: 73becbbb-6885-4e5b-93d0-6694f4296db0
+	dataCategory: Time
+
+	column Fecha
+		dataType: dateTime
+		isUnique
+		formatString: dd/MM/yyyy
+		lineageTag: cdf8b181-d336-4b59-9b43-7f2d6e331278
+		summarizeBy: none
+		sourceColumn: Fecha
+
+	column Anio
+		dataType: int64
+		lineageTag: 3ccb00ae-28e0-40a6-8d4b-a082fd7be4b4
+		summarizeBy: none
+		sourceColumn: Anio
+
+	column MesNumero
+		dataType: int64
+		lineageTag: c5e9d97c-688d-40d8-aa10-b3db1997cbb4
+		summarizeBy: none
+		sourceColumn: MesNumero
+
+	column MesOrden
+		dataType: int64
+		isHidden
+		lineageTag: 7ff7f82a-449f-465f-8aa6-66b8b4ecf8aa
+		summarizeBy: none
+		sourceColumn: MesOrden
+
+	column Mes
+		dataType: string
+		lineageTag: a1546126-c289-4268-b13d-1e6ee0a1fbb6
+		summarizeBy: none
+		sourceColumn: Mes
+		sortByColumn: MesOrden
+
+	partition Calendario = m
+		mode: import
+		source =
+				let
+				    Fechas = Table.FromList(List.Dates(#date(2025,1,1), Duration.Days(#date(2026,10,31)-#date(2025,1,1))+1, #duration(1,0,0,0)), Splitter.SplitByNothing(), {"Fecha"}),
+				    Tipo = Table.TransformColumnTypes(Fechas, {{"Fecha", type date}}),
+				    Anio = Table.AddColumn(Tipo,"Anio",each Date.Year([Fecha]),Int64.Type),
+				    MesNumero = Table.AddColumn(Anio,"MesNumero",each Date.Month([Fecha]),Int64.Type),
+				    MesOrden = Table.AddColumn(MesNumero,"MesOrden",each [Anio]*100+[MesNumero],Int64.Type),
+				    Mes = Table.AddColumn(MesOrden,"Mes",each Date.ToText([Fecha],"MMM yyyy","es-ES"),type text)
+				 in Mes
+

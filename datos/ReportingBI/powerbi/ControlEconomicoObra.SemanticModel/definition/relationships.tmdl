@@ -1,0 +1,20 @@
+relationship Presupuesto_Partida
+	fromColumn: Presupuesto.PartidaId
+	toColumn: Partida.PartidaId
+
+relationship Movimientos_Partida
+	fromColumn: Movimientos.PartidaId
+	toColumn: Partida.PartidaId
+
+relationship Mediciones_Partida
+	fromColumn: Mediciones.PartidaId
+	toColumn: Partida.PartidaId
+
+relationship Movimientos_Calendario
+	fromColumn: Movimientos.FechaRegistro
+	toColumn: Calendario.Fecha
+
+relationship Mediciones_Calendario
+	fromColumn: Mediciones.FechaMedicion
+	toColumn: Calendario.Fecha
+

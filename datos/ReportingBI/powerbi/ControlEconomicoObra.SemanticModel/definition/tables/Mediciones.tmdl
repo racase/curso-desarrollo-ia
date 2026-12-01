@@ -1,0 +1,71 @@
+table Mediciones
+	isHidden
+	lineageTag: 1db8b7d1-4548-4f38-862d-adc1c837cbca
+
+	column PartidaId
+		dataType: string
+		isHidden
+		lineageTag: 15898ff4-eb9f-4ddf-b6ce-e5e870ae0fe0
+		summarizeBy: none
+		sourceColumn: PartidaId
+
+	column ObraId
+		dataType: string
+		isHidden
+		lineageTag: 86594b0f-9c54-4f62-add7-41160913b749
+		summarizeBy: none
+		sourceColumn: ObraId
+
+	column PartidaCodigo
+		dataType: string
+		isHidden
+		lineageTag: 4fd94ce5-8632-4c55-826a-be3ffe23cfb0
+		summarizeBy: none
+		sourceColumn: PartidaCodigo
+
+	column MedidoPorId
+		dataType: string
+		isHidden
+		lineageTag: 0b3b261e-bc89-450c-af65-86bcb04f24f3
+		summarizeBy: none
+		sourceColumn: MedidoPorId
+
+	column MedicionId
+		dataType: int64
+		isHidden
+		lineageTag: 24a25e88-ad21-4a3b-bcb2-aa06b9803708
+		summarizeBy: none
+		sourceColumn: MedicionId
+
+	column FechaMedicion
+		dataType: dateTime
+		isHidden
+		lineageTag: bd6b633d-c9fd-48ce-88ed-e7f9c52f8ebe
+		summarizeBy: none
+		sourceColumn: FechaMedicion
+
+	column AvancePorcentaje
+		dataType: double
+		isHidden
+		lineageTag: b5f1f7f5-0b39-4340-8933-9fa1dff473e7
+		summarizeBy: none
+		sourceColumn: AvancePorcentaje
+
+	column AvanceFraccion
+		dataType: double
+		isHidden
+		lineageTag: 134fe144-1a53-40d7-9fcc-69f9264f1669
+		summarizeBy: none
+		sourceColumn: AvanceFraccion
+
+	column AvanceValido
+		dataType: boolean
+		isHidden
+		lineageTag: af9baa79-12c5-4b2d-b2b8-e00af4f07149
+		summarizeBy: none
+		sourceColumn: AvanceValido
+
+	partition Mediciones = m
+		mode: import
+		source = let Origen = Sql.Database("127.0.0.1,14330", "NAVDEMO"), Datos = Origen{[Schema="rpt",Item="mediciones_partida"]}[Data] in Datos
+

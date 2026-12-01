@@ -1,0 +1,122 @@
+[
+  {
+    "Partida[ObraId]": "OB-25001",
+    "Partida[DelegacionCodigo]": "NORTE",
+    "Partida[TipoObraCodigo]": "EDIF",
+    "Partida[JefeObraId]": "JO01",
+    "Partida[EstadoCodigo]": 3,
+    "[BC]": 6052000,
+    "[CR]": 6081367.59,
+    "[P]": 6800000,
+    "[C]": 6800000,
+    "[CE]": 6052000
+  },
+  {
+    "Partida[ObraId]": "OB-25002",
+    "Partida[DelegacionCodigo]": "SUR",
+    "Partida[TipoObraCodigo]": "IND",
+    "Partida[JefeObraId]": "JO02",
+    "Partida[EstadoCodigo]": 3,
+    "[BC]": 2208000,
+    "[CR]": 2525524.14,
+    "[P]": 2400000,
+    "[C]": 2400000,
+    "[CE]": 2208000
+  },
+  {
+    "Partida[ObraId]": "OB-25003",
+    "Partida[DelegacionCodigo]": "CENTRO",
+    "Partida[TipoObraCodigo]": "EDIF",
+    "Partida[JefeObraId]": "JO03",
+    "Partida[EstadoCodigo]": 2,
+    "[BC]": 4488000,
+    "[CR]": 4298541.71,
+    "[P]": 4540672.8,
+    "[C]": 4263100.2,
+    "[CE]": 3995792.06
+  },
+  {
+    "Partida[ObraId]": "OB-25004",
+    "Partida[DelegacionCodigo]": "CENTRO",
+    "Partida[TipoObraCodigo]": "REHAB",
+    "Partida[JefeObraId]": "JO03",
+    "Partida[EstadoCodigo]": 3,
+    "[BC]": 1420000,
+    "[CR]": 1389765.92,
+    "[P]": 1600000,
+    "[C]": 1600000,
+    "[CE]": 1392000
+  },
+  {
+    "Partida[ObraId]": "OB-25005",
+    "Partida[DelegacionCodigo]": "NORTE",
+    "Partida[TipoObraCodigo]": "URB",
+    "Partida[JefeObraId]": "JO01",
+    "Partida[EstadoCodigo]": 2,
+    "[BC]": 3510000,
+    "[CR]": 2846534.34,
+    "[P]": 3151629,
+    "[C]": 2400076.23,
+    "[CE]": 2836466.11
+  },
+  {
+    "Partida[ObraId]": "OB-25006",
+    "Partida[DelegacionCodigo]": "SUR",
+    "Partida[TipoObraCodigo]": "EDIF",
+    "Partida[JefeObraId]": "JO04",
+    "Partida[EstadoCodigo]": 2,
+    "[BC]": 3780000,
+    "[CR]": 3072276.21,
+    "[P]": 3351902.4,
+    "[C]": 3132486,
+    "[CE]": 3016712.16
+  },
+  {
+    "Partida[ObraId]": "OB-25007",
+    "Partida[DelegacionCodigo]": "NORTE",
+    "Partida[TipoObraCodigo]": "CIVIL",
+    "Partida[JefeObraId]": "JO02",
+    "Partida[EstadoCodigo]": 3,
+    "[BC]": 1092000,
+    "[CR]": 1096906.65,
+    "[P]": 1200000,
+    "[C]": 1200000,
+    "[CE]": 1092000
+  },
+  {
+    "Partida[ObraId]": "OB-26001",
+    "Partida[DelegacionCodigo]": "CENTRO",
+    "Partida[TipoObraCodigo]": "EDIF",
+    "Partida[JefeObraId]": "JO04",
+    "Partida[EstadoCodigo]": 2,
+    "[BC]": 2880000,
+    "[CR]": 2137186.58,
+    "[P]": 2371411.2,
+    "[C]": 2067296,
+    "[CE]": 2134270.08
+  },
+  {
+    "Partida[ObraId]": "OB-26002",
+    "Partida[DelegacionCodigo]": "SUR",
+    "Partida[TipoObraCodigo]": "EDIF",
+    "Partida[JefeObraId]": "JO02",
+    "Partida[EstadoCodigo]": 2,
+    "[BC]": 3872000,
+    "[CR]": 1606312.87,
+    "[P]": 1801879.2,
+    "[C]": 1502292,
+    "[CE]": 1585653.69
+  },
+  {
+    "Partida[ObraId]": "OB-26003",
+    "Partida[DelegacionCodigo]": "NORTE",
+    "Partida[TipoObraCodigo]": "CIVIL",
+    "Partida[JefeObraId]": "JO01",
+    "Partida[EstadoCodigo]": 0,
+    "[BC]": 801000,
+    "[CR]": 0,
+    "[P]": 0,
+    "[C]": 0,
+    "[CE]": 0
+  }
+]
