@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ControlEconomicoObra"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "dfba9090-50d8-4f65-a5d8-db0627be59c3"
+  }
+}

@@ -24,10 +24,10 @@
 
 ## 4. Informe y activos
 
-- [ ] 4.1 Crear página resumen con indicadores y tabla de obras ordenable por pendiente, filtros comunes y fecha de corte visible.
-- [ ] 4.2 Crear detalle obra × partida y evolución mensual en una de las dos páginas, con destacados de margen negativo y sobrecoste positivo, incluidos casos sin base esperada.
-- [ ] 4.3 Aplicar formato español en euros y porcentajes, explicar margen real y pendiente de certificar y comprobar coherencia de los cuatro filtros entre visuales y páginas.
-- [ ] 4.4 Guardar activos versionables preferentemente PBIP en powerbi/ y evidencia de validación y capturas en docs/validacion/control-economico-obra/, sin secretos. Identificar y registrar cualquier limitación concreta de edición visual sin dar tareas pendientes por completadas.
+- [x] 4.1 Crear página resumen con indicadores y tabla de obras ordenable por pendiente, filtros comunes y fecha de corte visible.
+- [x] 4.2 Crear detalle obra × partida y evolución mensual en una de las dos páginas, con destacados de margen negativo y sobrecoste positivo, incluidos casos sin base esperada.
+- [x] 4.3 Aplicar formato español en euros y porcentajes, explicar margen real y pendiente de certificar y comprobar coherencia de los cuatro filtros entre visuales y páginas.
+- [x] 4.4 Guardar activos versionables preferentemente PBIP en powerbi/ y evidencia de validación y capturas en docs/validacion/control-economico-obra/, sin secretos. Identificar y registrar cualquier limitación concreta de edición visual sin dar tareas pendientes por completadas.
 
 ## 5. Publicación y aceptación
 

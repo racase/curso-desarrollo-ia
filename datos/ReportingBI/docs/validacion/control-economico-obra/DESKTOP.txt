@@ -1,0 +1,33 @@
+Entrega local Power BI Desktop — 2026-12-01
+
+Proyecto: powerbi/ControlEconomicoObra.pbip
+Páginas: Resumen y Detalle de obra.
+Modelo: 6 tablas, 5 relaciones, 32 medidas (29 de cálculo/control y 3 de presentación de porcentajes sin base como «—»).
+Visuales: 28. Filtros sincronizados por delegación, tipo, jefe, estado y obra.
+
+El usuario limitó la entrega a Desktop; no se ha publicado ni solicitado acceso a un workspace. Las tareas 5.1–5.3 permanecen pendientes para una futura entrega completa en el servicio.
+
+Modelado realizado exclusivamente mediante el MCP oficial de Microsoft. La conexión a Desktop se ejecutó como proceso Windows desde WSL, porque el cliente .NET en Linux no admite conexión local a Desktop. La licencia fue aceptada por la persona antes del acceso.
+
+Datos importados de las vistas rpt, servidor 127.0.0.1,14330, NAVDEMO. No hay contraseñas en los activos. Las credenciales se resuelven en el entorno de Desktop.
+Importes tipados explícitamente Currency.Type en Power Query y decimal en el modelo, para conservar el tipo al reabrir el PBIP.
+Una partida sin medición devuelve avance cero. Los porcentajes numéricos sin denominador siguen siendo BLANK; las medidas de presentación muestran «—».
+
+Validación final tras cerrar y reabrir el PBIP y recargar los datos:
+- 100 partidas × 22 meses = 2.200 filas.
+- 28.600 comparaciones de importes y porcentajes frente a SQL independiente.
+- Cero diferencias en los importes, sin tolerancias monetarias.
+- Presupuestos, coste, certificado, producción, coste esperado, margen, desviación y movimientos mensuales comparados por partida/mes.
+- 10 agrupaciones de obra con sus atributos de filtros verificadas.
+- Sumas mensuales reconciliadas con acumulados. Control de abono neto = 800 €.
+- Sin mediciones inválidas.
+- Las dos páginas se han capturado en Desktop con datos y revisado visualmente: capturas/Resumen.png y capturas/Detalle de obra.png.
+- Las tablas permiten desplazamiento vertical; el detalle permite desplazamiento horizontal para todos los indicadores.
+- Validación PBIR antes de guardar desde Desktop: cero errores y cero avisos. Desktop actualizó algunos esquemas al guardar; la validación final mantiene cero errores y emite dos avisos de esquemas públicos no descargables (report 3.4.0 y visualContainer 2.15.0). La apertura real y las capturas se han verificado en esa versión de Desktop; no se han rebajado sus versiones de esquema.
+
+Consultas y evidencia: 04_referencia_mensual.sql, 05_dax_partida_mes.dax/.json, 06_dax_filtros.dax/.json, 07_dax_controles.dax/.json, POWERBI_RESULTADOS.json y PBIR_RESULTADOS.json.
+Ejecutar SQL únicamente con: docker compose exec -T db bash db/query.sh -f docs/validacion/control-economico-obra/04_referencia_mensual.sql
+Ejecutar los ficheros .dax con dax_query_operations del MCP, resultMode Inline y maxRows 10000 para la consulta de detalle.
+Validación PBIR: npx -y @microsoft/powerbi-report-authoring-cli@latest validate powerbi/ControlEconomicoObra.pbip
+
+El proyecto queda abierto en Desktop. Para futuras aperturas, abrir el .pbip; si no hay caché local, actualizar los datos desde Desktop con las credenciales ya configuradas, sin incorporarlas a archivos del repositorio.
